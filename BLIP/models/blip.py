@@ -184,7 +184,11 @@ def blip_feature_extractor(pretrained='',**kwargs):
     return model        
 
 def init_tokenizer():
-    tokenizer = BertTokenizer.from_pretrained('/mnt/dolphinfs/ssd_pool/docker/user/hadoop-hldy-nlp/3A/multimodal/guoziyu02/Sample/Eval/bert')
+    tokenizer_path = os.environ.get("TWIG_BERT_TOKENIZER_PATH") or (
+        "/mnt/dolphinfs/ssd_pool/docker/user/hadoop-hldy-nlp/3A/multimodal/"
+        "guoziyu02/Sample/Eval/bert"
+    )
+    tokenizer = BertTokenizer.from_pretrained(tokenizer_path)
     # tokenizer = BertTokenizer.from_pretrained('bert-base-uncased')
     tokenizer.add_special_tokens({'bos_token':'[DEC]'})
     tokenizer.add_special_tokens({'additional_special_tokens':['[ENC]']})       

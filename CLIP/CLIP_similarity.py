@@ -13,7 +13,11 @@ import argparse
 
 
 device = "cuda" if torch.cuda.is_available() else "cpu"
-model, preprocess = clip.load("/mnt/dolphinfs/ssd_pool/docker/user/hadoop-nlp-sh02/3A/multimodal/3A/lihongyu23/projects/t2i_cot/ckpt/eval_ckpt/ViT-B-32.pt", device=device)
+checkpoint_root = os.environ.get("EVAL_CKPT_ROOT") or (
+    "/mnt/dolphinfs/ssd_pool/docker/user/hadoop-nlp-sh02/3A/multimodal/3A/"
+    "lihongyu23/projects/t2i_cot/ckpt/eval_ckpt"
+)
+model, preprocess = clip.load(os.path.join(checkpoint_root, "ViT-B-32.pt"), device=device)
 
 
 def parse_args():

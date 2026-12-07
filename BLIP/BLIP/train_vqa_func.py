@@ -203,6 +203,10 @@ def VQA_main(ann_root,output_dir,inference='vqa_prob'): #annotation path, output
         config = ryaml.load(f)
     # config = yaml.load(open(config, 'r'), Loader=yaml.Loader)
 
+    checkpoint_root = os.environ.get("EVAL_CKPT_ROOT")
+    if checkpoint_root and config.get('pretrained'):
+        config['pretrained'] = os.path.join(checkpoint_root, os.path.basename(config['pretrained']))
+
     config['ann_root']=ann_root
     config['inference'] = inference
 
